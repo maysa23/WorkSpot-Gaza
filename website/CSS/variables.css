@@ -1,0 +1,31 @@
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap');
+
+:root {
+  /* لوحة الألوان */
+  --navy: #142438;         /* كحلي */
+  --petrol: #1D4E5F;       /* بترولي */
+  --ivory: #FAF6EE;        /* عاجي */
+  --ivory-soft: #F2ECE0;   /* عاجي دافئ */
+  --coral: #E86F52;        /* مرجاني */
+  --coral-dark: #D15B3E;   /* مرجاني أغمق */
+  --mint: #7AC79A;         /* أخضر فاتح */
+  --white: #FFFFFF;
+
+  /* النصوص والحدود */
+  --text-dark: #142438;
+  --text-muted: #556577;
+  --border-light: rgba(20, 36, 56, 0.12);
+
+  /* الخطوط والأوزان */
+  --font-tajawal: 'Tajawal', sans-serif;
+  --fw-regular: 400; /* للنصوص */
+  --fw-medium: 500;  /* للأزرار */
+  --fw-bold: 700;    /* للعناوين */
+
+  /* الأبعاد والزوايا */
+  --max-width: 1200px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 24px;
+  --shadow-card: 0 12px 30px rgba(20, 36, 56, 0.06);
+}

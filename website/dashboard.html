@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة التحكم | WorkSpot Gaza</title>
+  <link rel="stylesheet" href="CSS/dashboard.css" />
+  <link rel="stylesheet" href="CSS/animations.css" />
+</head>
+<body>
+
+  <div class="dash-layout">
+    <!-- الشريط الجانبي -->
+    <aside class="sidebar">
+      <div>
+        <a href="index.html" class="brand-box">
+          <span class="brand-mark">W</span>
+          <span>
+            <span class="brand-name">WorkSpot Gaza</span>
+            <span class="brand-sub" data-i18n="tagline">مساحتك. وقتك. إنجازك.</span>
+          </span>
+        </a>
+
+        <ul class="side-nav">
+          <li><a href="#overview" class="active" data-i18n="dash_nav_overview">نظرة عامة</a></li>
+          <li><a href="#seats-units" data-i18n="dash_nav_seats">المقاعد والخدمات</a></li>
+          <li><a href="#bookings-log" data-i18n="dash_nav_bookings">الحجوزات والحضور</a></li>
+          <li><a href="#initiatives-mgmt" data-i18n="dash_nav_initiatives">المبادرات والورش</a></li>
+        </ul>
+      </div>
+
+      <div class="side-footer">
+        <a href="index.html" class="side-link" data-i18n="nav_home">الرئيسية</a>
+        <a href="spaces.html" class="side-link" data-i18n="nav_spaces">المساحات والمبادرات</a>
+        <a href="login.html" class="side-link" data-i18n="login">تسجيل الدخول</a>
+        <a href="register.html" class="side-link" data-i18n="get_started">ابدأ الآن</a>
+      </div>
+    </aside>
+
+    <!-- المحتوى الرئيسي -->
+    <div class="dash-main">
+      <header class="dash-topbar">
+        <div class="topbar-title">
+          <h1 data-i18n="dash_page_title">لوحة إدارة المساحة والخدمات</h1>
+          <p data-i18n="dash_page_sub">مركز إبداع غزة — فرع الرمال • متابعة المقاعد، الحضور، والطاقة</p>
+        </div>
+
+        <div class="topbar-actions">
+          <a href="spaces.html" class="btn btn-outline" data-i18n="view_all_spaces">عرض جميع المساحات والمبادرات</a>
+          <button type="button" id="lang-toggle" class="btn btn-outline" aria-label="Switch language">
+            EN
+          </button>
+        </div>
+      </header>
+
+      <main class="dash-content" id="overview">
+        <!-- المؤشرات -->
+        <section class="stats-grid">
+          <article class="stat-card">
+            <span class="label" data-i18n="kpi_3_label">المقاعد المتاحة الآن</span>
+            <strong>14 / 40</strong>
+            <span class="meta" data-i18n="kpi_3_sub">نسبة الإشغال 65%</span>
+          </article>
+
+          <article class="stat-card">
+            <span class="label" data-i18n="metric_attendance">الحضور اليوم</span>
+            <strong data-i18n="metric_attendance_val">26 مشترك</strong>
+            <span class="meta" data-i18n="kpi_1_sub">+12% عن الأمس</span>
+          </article>
+
+          <article class="stat-card">
+            <span class="label" data-i18n="dash_kpi_power">الطاقة والإنترنت</span>
+            <strong data-i18n="dash_kpi_power_val">100% نشط</strong>
+            <span class="meta" data-i18n="dash_kpi_power_sub">طاقة شمسية + فايبر</span>
+          </article>
+
+          <article class="stat-card">
+            <span class="label" data-i18n="kpi_4_label">إيرادات اليوم</span>
+            <strong>$420</strong>
+            <span class="meta" data-i18n="kpi_4_sub">مدفوعات مؤكدة</span>
+          </article>
+        </section>
+
+        <!-- إدارة المقاعد والخدمات -->
+        <section class="panel" id="seats-units">
+          <div class="panel-head">
+            <h2 data-i18n="dash_seats_title">حالة المقاعد، الغرف، ونقاط الخدمة</h2>
+          </div>
+
+          <div class="units-grid">
+            <div class="unit-box">
+              <div class="unit-top">
+                <h3 data-i18n="unit_1_title">مقعد فردي #08</h3>
+                <span class="badge-status st-busy" data-i18n="status_present">حاضر الآن</span>
+              </div>
+              <p data-i18n="unit_1_desc">باقة أسبوعية • نقطة شحن مخصصة</p>
+              <button type="button" class="btn btn-outline btn-sm toggle-unit-btn" data-i18n="toggle_unit_btn">تبديل الحالة</button>
+            </div>
+
+            <div class="unit-box">
+              <div class="unit-top">
+                <h3 data-i18n="unit_2_title">غرفة اجتماعات A</h3>
+                <span class="badge-status st-free" data-i18n="badge_available">متاح الآن</span>
+              </div>
+              <p data-i18n="unit_2_desc">تتسع لـ 6 أشخاص • شاشة عرض وإنترنت فايبر</p>
+              <button type="button" class="btn btn-outline btn-sm toggle-unit-btn" data-i18n="toggle_unit_btn">تبديل الحالة</button>
+            </div>
+
+            <div class="unit-box">
+              <div class="unit-top">
+                <h3 data-i18n="unit_3_title">نقطة إنترنت وطاقة #04</h3>
+                <span class="badge-status st-free" data-i18n="badge_available">متاح الآن</span>
+              </div>
+              <p data-i18n="unit_3_desc">اشتراك ساعي / يومي • طاقة شمسية مستمرة</p>
+              <button type="button" class="btn btn-outline btn-sm toggle-unit-btn" data-i18n="toggle_unit_btn">تبديل الحالة</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- سجل الحجوزات والحضور -->
+        <section class="panel" id="bookings-log">
+          <div class="panel-head">
+            <h2 data-i18n="dash_bookings_title">سجل الحجوزات والحضور اليومي</h2>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th data-i18n="th_beneficiary">المستفيد</th>
+                  <th data-i18n="th_service">الخدمة / المقعد</th>
+                  <th data-i18n="th_duration">المدة</th>
+                  <th data-i18n="th_status">الحالة</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-i18n="row_1_name">سارة الكحلوت</td>
+                  <td data-i18n="td_1_service">مقعد فردي #08</td>
+                  <td data-i18n="td_1_dur">باقة أسبوعية</td>
+                  <td><span class="badge-status st-busy" data-i18n="status_present">حاضر الآن</span></td>
+                </tr>
+                <tr>
+                  <td data-i18n="row_2_name">أحمد أبو شعبان</td>
+                  <td data-i18n="td_2_service">غرفة اجتماعات A</td>
+                  <td data-i18n="td_2_dur">3 ساعات</td>
+                  <td><span class="badge-status st-free" data-i18n="status_scheduled_2">مجدول 2:00 م</span></td>
+                </tr>
+                <tr>
+                  <td data-i18n="row_3_name">فريق تطوير الويب</td>
+                  <td data-i18n="td_3_service">مكتب خاص #02</td>
+                  <td data-i18n="td_3_dur">اشتراك شهري</td>
+                  <td><span class="badge-status st-busy" data-i18n="status_present">حاضر الآن</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- إدارة المبادرات والورش -->
+        <section class="panel" id="initiatives-mgmt">
+          <div class="panel-head">
+            <h2 data-i18n="dash_init_title">إدارة المبادرات والورش داخل المساحة</h2>
+          </div>
+
+          <form class="quick-form" id="add-initiative-form">
+            <input type="text" id="init-title" placeholder="عنوان المبادرة أو الورشة القادمة..." required />
+            <select id="init-type">
+              <option value="ورشة عمل تقنية" data-i18n="init_type_tech">ورشة عمل تقنية</option>
+              <option value="مبادرة مجتمعية" data-i18n="init_type_comm">مبادرة مجتمعية</option>
+              <option value="لقاء شبابي" data-i18n="init_type_youth">لقاء شبابي</option>
+            </select>
+            <input type="text" id="init-time" placeholder="الموعد (مثال: السبت 11:00 ص)" required />
+            <button type="submit" class="btn btn-primary" data-i18n="dash_add_btn">إضافة مبادرة</button>
+          </form>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th data-i18n="dash_col_init">المبادرة / الورشة</th>
+                  <th data-i18n="dash_col_type">النوع</th>
+                  <th data-i18n="dash_col_time">الموعد</th>
+                </tr>
+              </thead>
+              <tbody id="initiatives-tbody">
+                <tr>
+                  <td data-i18n="init1_title">أساسيات العمل الحر وبناء ملف الأعمال الرقمي</td>
+                  <td data-i18n="init_type_tech">ورشة عمل تقنية</td>
+                  <td data-i18n="init1_date">السبت القادم • 11:00 صباحاً</td>
+                </tr>
+                <tr>
+                  <td data-i18n="init2_title">يوم المقاعد المفتوحة لطلبة مشاريع التخرج</td>
+                  <td data-i18n="init_type_comm">مبادرة مجتمعية</td>
+                  <td data-i18n="init2_date">الإثنين القادم • 01:00 ظهراً</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="JS/main.js"></script>
+</body>
+</html>

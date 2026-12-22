@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تسجيل الدخول | WorkSpot Gaza</title>
+  <link rel="stylesheet" href="CSS/auth.css" />
+  <link rel="stylesheet" href="CSS/animations.css" />
+</head>
+<body>
+
+  <header class="auth-header">
+    <div class="auth-header-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-mark">W</span>
+        <span>
+          <span class="logo-title">WorkSpot Gaza</span>
+          <span class="logo-tagline" data-i18n="tagline">مساحتك. وقتك. إنجازك.</span>
+        </span>
+      </a>
+
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <a href="index.html" class="back-link" data-i18n="back_home">← العودة للرئيسية</a>
+        <button type="button" id="lang-toggle" class="btn btn-outline" aria-label="Switch language">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-main">
+    <div class="auth-shell">
+      <aside class="auth-aside">
+        <div>
+          <span class="auth-aside-badge" data-i18n="login_aside_badge">لوحة إدارة المساحات والخدمات</span>
+          <h2 data-i18n="login_aside_title">أهلاً بعودتك إلى WorkSpot Gaza</h2>
+          <p data-i18n="login_aside_desc">
+            تابع حجوزات اليوم، المقاعد المتاحة، اشتراكات العملاء، وحالة الطاقة والإنترنت في مساحتك بكل وضوح.
+          </p>
+        </div>
+
+        <ul class="auth-points">
+          <li data-i18n="login_pt_1">إدارة فورية للمقاعد والغرف المشتركة</li>
+          <li data-i18n="login_pt_2">متابعة الحضور والاشتراكات والمدفوعات</li>
+          <li data-i18n="login_pt_3">واجهة عربية سريعة ومصممة لبيئة العمل في غزة</li>
+        </ul>
+      </aside>
+
+      <section class="auth-form-area">
+        <h1 data-i18n="login">تسجيل الدخول</h1>
+        <p class="auth-subtitle" data-i18n="login_subtitle">أدخل بيانات حسابك للوصول إلى لوحة إدارة المساحة.</p>
+
+        <form class="auth-form" action="dashboard.html" method="post">
+          <div class="form-group">
+            <label for="login-email" data-i18n="login_email_label">البريد الإلكتروني أو رقم الجوال</label>
+            <input
+              type="text"
+              id="login-email"
+              name="email"
+              placeholder="example@workspotgaza.com"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="login-password" data-i18n="login_password_label">كلمة المرور</label>
+            <input
+              type="password"
+              id="login-password"
+              name="password"
+              placeholder="••••••••"
+              required
+            />
+          </div>
+
+          <div class="form-row-between">
+            <label class="checkbox-label">
+              <input type="checkbox" name="remember" />
+              <span data-i18n="login_remember">تذكرني على هذا الجهاز</span>
+            </label>
+            <a href="#" class="text-link" data-i18n="login_forgot">نسيت كلمة المرور؟</a>
+          </div>
+
+          <button type="submit" class="btn-submit" data-i18n="login_submit">دخول إلى لوحة التحكم</button>
+        </form>
+
+        <div class="auth-switch">
+          <span data-i18n="login_no_account">ليس لديك حساب مساحة بعد؟</span>
+          <a href="register.html" data-i18n="login_register_link">سجّل مساحة عمل جديدة</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="JS/main.js"></script>
+</body>
+</html>

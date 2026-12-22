@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تسجيل مساحة جديدة | WorkSpot Gaza</title>
+  <link rel="stylesheet" href="CSS/auth.css" />
+  <link rel="stylesheet" href="CSS/animations.css" />
+</head>
+<body>
+
+  <!-- شريط علوي مبسط -->
+  <header class="auth-header">
+    <div class="auth-header-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-mark">W</span>
+        <span>
+          <span class="logo-title">WorkSpot Gaza</span>
+          <span class="logo-tagline" data-i18n="tagline">مساحتك. وقتك. إنجازك.</span>
+        </span>
+      </a>
+
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <a href="index.html" class="back-link" data-i18n="back_home">← العودة للرئيسية</a>
+        <button type="button" id="lang-toggle" class="btn btn-outline" aria-label="Switch language">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- محتوى التسجيل -->
+  <main class="auth-main">
+    <div class="auth-shell">
+      <!-- اللوحة الجانبية -->
+      <aside class="auth-aside">
+        <div>
+          <span class="auth-aside-badge" data-i18n="reg_aside_badge">انضم إلى شبكة WorkSpot Gaza</span>
+          <h2 data-i18n="reg_aside_title">ابدأ بتنظيم مساحتك أو نقطتك الخدمية</h2>
+          <p data-i18n="reg_aside_desc">
+            سجّل مساحتك المشتركة أو نقطة الإنترنت والطاقة في دقائق، وأدِر المقاعد، الحجوزات، والاشتراكات من لوحة تحكم واحدة.
+          </p>
+        </div>
+
+        <ul class="auth-points">
+          <li data-i18n="reg_pt_1">إعداد سريع لأنواع المقاعد والغرف والباقات</li>
+          <li data-i18n="reg_pt_2">عرض حالة الطاقة والإنترنت والتوافر للمستفيدين</li>
+          <li data-i18n="reg_pt_3">سجل منظم للحضور، المدفوعات، والمبادرات القادمة</li>
+        </ul>
+      </aside>
+
+      <!-- نموذج إنشاء حساب مساحة -->
+      <section class="auth-form-area">
+        <h1 data-i18n="reg_title">تسجيل مساحة جديدة</h1>
+        <p class="auth-subtitle" data-i18n="reg_subtitle">أدخل البيانات الأساسية لإنشاء حساب إدارة المساحة.</p>
+
+        <form class="auth-form" action="dashboard.html" method="post">
+          <div class="form-group">
+            <label for="space-name" data-i18n="reg_space_name_label">اسم المساحة أو نقطة الخدمة</label>
+            <input
+              type="text"
+              id="space-name"
+              name="space_name"
+              placeholder="مثال: مساحة أفق للعمل المشترك"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="space-type" data-i18n="reg_space_type_label">نوع النشاط</label>
+            <select id="space-type" name="space_type" required>
+              <option value="" disabled selected data-i18n="reg_type_placeholder">اختر نوع المساحة أو الخدمة</option>
+              <option value="coworking" data-i18n="reg_type_coworking">مساحة عمل مشتركة (مقاعد وغرف)</option>
+              <option value="internet-power" data-i18n="reg_type_power">نقطة إنترنت وطاقة شمسية</option>
+              <option value="private-offices" data-i18n="reg_type_private">مكاتب مخصصة وفرق عمل</option>
+              <option value="hybrid" data-i18n="reg_type_hybrid">نشاط متكامل (مساحات + إنترنت وطاقة)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="space-area" data-i18n="reg_area_label">المنطقة / الحي في غزة</label>
+            <input
+              type="text"
+              id="space-area"
+              name="area"
+              placeholder="مثال: غرب غزة - الرمال / النصيرات"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="owner-name" data-i18n="reg_owner_label">اسم المسؤول</label>
+            <input
+              type="text"
+              id="owner-name"
+              name="owner_name"
+              placeholder="الاسم الكامل للمسؤول"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="register-email" data-i18n="reg_email_label">البريد الإلكتروني</label>
+            <input
+              type="email"
+              id="register-email"
+              name="email"
+              placeholder="name@example.com"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="register-phone" data-i18n="reg_phone_label">رقم الجوال</label>
+            <input
+              type="tel"
+              id="register-phone"
+              name="phone"
+              placeholder="059XXXXXXX"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="register-password" data-i18n="login_password_label">كلمة المرور</label>
+            <input
+              type="password"
+              id="register-password"
+              name="password"
+              placeholder="اختر كلمة مرور قوية"
+              required
+            />
+          </div>
+
+          <div class="form-row-between">
+            <label class="checkbox-label">
+              <input type="checkbox" name="terms" required />
+              <span data-i18n="reg_terms">أوافق على شروط الاستخدام وسياسة تنظيم المساحات</span>
+            </label>
+          </div>
+
+          <button type="submit" class="btn-submit" data-i18n="reg_submit">إنشاء حساب المساحة</button>
+        </form>
+
+        <div class="auth-switch">
+          <span data-i18n="reg_has_account">لديك حساب مساحة بالفعل؟</span>
+          <a href="login.html" data-i18n="login">تسجيل الدخول</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="JS/main.js"></script>
+</body>
+</html>

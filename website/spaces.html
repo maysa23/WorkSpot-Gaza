@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>المساحات المتاحة والمبادرات | WorkSpot Gaza</title>
+  <link rel="stylesheet" href="CSS/spaces.css" />
+  <link rel="stylesheet" href="CSS/animations.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/index.js"
+    }
+  }
+</script>
+</head>
+<body>
+
+  <!-- شريط التنقل العلوي -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-mark">W</span>
+        <span>
+          <span class="logo-title">WorkSpot Gaza</span>
+          <span class="logo-tagline" data-i18n="tagline">مساحتك. وقتك. إنجازك.</span>
+        </span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html" data-i18n="nav_home">الرئيسية</a></li>
+        <li><a href="#available-spaces" class="active" data-i18n="nav_spaces">المساحات والمقاعد</a></li>
+        <li><a href="#upcoming-initiatives" data-i18n="nav_upcoming_init">المبادرات القادمة</a></li>
+        <li><a href="dashboard.html" data-i18n="dash_nav_overview">لوحة التحكم</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-outline" data-i18n="login">تسجيل الدخول</a>
+        <a href="register.html" class="btn btn-primary" data-i18n="register_space">سجّل مساحتك</a>
+        <button type="button" id="lang-toggle" class="btn btn-outline" aria-label="Switch language">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- رأس الصفحة -->
+  <section class="page-hero">
+    <div class="container">
+      <span class="page-badge" data-i18n="spaces_hero_badge">● تحديث مباشر لتوافر المقاعد والأنشطة</span>
+      <h1 data-i18n="spaces_hero_title">المساحات المتاحة والمبادرات القادمة في غزة</h1>
+      <p data-i18n="spaces_hero_desc">
+        استعرض مساحات العمل المشتركة ونقاط الإنترنت والطاقة النشطة، تعرّف على عدد المقاعد الشاغرة لحظياً، وتابع الورش والمبادرات التقنية والمجتمعية القادمة.
+      </p>
+    </div>
+  </section>
+
+  <!-- شريط البحث والتصفية -->
+  <div class="container">
+    <form class="filter-bar" action="#available-spaces" method="get">
+      <div class="filter-field">
+        <input
+          type="text"
+          name="q"
+          placeholder="ابحث باسم المساحة أو الحي (مثال: الرمال، النصيرات)..."
+        />
+      </div>
+
+      <div class="filter-field">
+        <select name="type">
+          <option value="" data-i18n="filter_all_types">كل أنواع المساحات</option>
+          <option value="coworking" data-i18n="filter_type_coworking">مساحة عمل مشتركة</option>
+          <option value="internet-power" data-i18n="filter_type_power">نقطة إنترنت وطاقة</option>
+          <option value="meeting-rooms" data-i18n="filter_type_rooms">غرف اجتماعات وفرق</option>
+        </select>
+      </div>
+
+      <div class="filter-field">
+        <select name="status">
+          <option value="" data-i18n="filter_all_status">كل حالات التوافر</option>
+          <option value="open" data-i18n="filter_status_open">مقاعد متاحة الآن</option>
+          <option value="limited" data-i18n="filter_status_limited">مقاعد محدودة</option>
+        </select>
+      </div>
+
+      <button type="submit" class="btn btn-primary" data-i18n="filter_submit">تصفية النتائج</button>
+    </form>
+  </div>
+
+  <!-- قسم المعاينة المكانية ثلاثية الأبعاد -->
+  <section id="space-3d-preview" class="section-block space-3d-section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-tag" data-i18n="space_3d_tag">معاينة مكانية تفاعلية 3D</span>
+          <h2 data-i18n="space_3d_title">استكشف توزيع مناطق العمل والمقاعد</h2>
+        </div>
+        <p class="section-note" data-i18n="space_3d_note">حرّك الماوس أو انقر على أي منطقة أو مقعد لمعاينة التفاصيل</p>
+      </div>
+
+      <div class="space-3d-wrapper">
+        <div class="space-3d-stage">
+          <canvas id="workspot-3d-canvas" aria-label="نموذج ثلاثي الأبعاد تفاعلي لمساحة العمل"></canvas>
+
+          <div class="space-3d-toolbar" role="group" aria-label="زوايا الكاميرا والتحكم بالحركة">
+            <button type="button" class="btn btn-outline is-active" data-cam-view="overview" data-i18n="cam_overview">نظرة شاملة</button>
+            <button type="button" class="btn btn-outline" data-cam-view="quiet" data-i18n="cam_quiet">ركن المقاعد الفردية</button>
+            <button type="button" class="btn btn-outline" data-cam-view="team" data-i18n="cam_team">طاولة الفرق</button>
+            <button type="button" class="btn btn-outline" data-cam-view="power" data-i18n="cam_power">نقطة الطاقة والإنترنت</button>
+            <button type="button" class="btn btn-outline" id="spaces-motion-toggle" data-i18n="motion_stop_3d">إيقاف الحركة 3D</button>
+          </div>
+          <div class="energy-xray-bar" role="group" aria-label="أوضاع عرض مسار الطاقة والإنترنت">
+            <span class="energy-xray-label" data-i18n="xray_label">Energy Flow X-Ray (Demo):</span>
+            <button type="button" class="btn btn-outline is-active" data-xray-mode="normal" data-i18n="xray_normal">العرض العادي</button>
+            <button type="button" class="btn btn-outline" data-xray-mode="solar" data-i18n="xray_solar">مسار الطاقة الشمسية</button>
+            <button type="button" class="btn btn-outline" data-xray-mode="backup" data-i18n="xray_backup">الإنترنت والبطارية</button>
+          </div>
+        </div>
+
+        <aside class="space-3d-panel" aria-live="polite">
+          <span id="zone-badge" class="area-pill" data-i18n="zone_badge">منطقة تفاعلية</span>
+          <h3 id="zone-title" data-i18n="zone_title">مساحة العمل المشتركة</h3>
+          <p id="zone-desc" class="listing-desc" data-i18n="zone_desc">
+            مرّر المؤشر فوق أي جزء في النموذج أو انقر عليه لاستكشاف نوع المقاعد وتوافر الطاقة والإنترنت.
+          </p>
+          <div class="seats-box">
+            <div class="seats-row">
+              <span data-i18n="zone_status_label">حالة التوافر</span>
+              <strong id="zone-status" data-i18n="zone_status_ready">جاهز للاستكشاف</strong>
+            </div>
+          </div>
+
+          <div class="energy-xray-panel" aria-live="polite">
+            <h4 data-i18n="xray_panel_title">مسار الطاقة والإنترنت (بيانات تجريبية Demo)</h4>
+            <p id="xray-summary" class="xray-summary" data-i18n="xray_summary">وضع العرض الافتراضي للمساحة — بيانات تجريبية (Demo).</p>
+            <ul class="xray-status-list">
+              <li id="xray-solar-status" data-i18n="xray_solar_status">الطاقة الشمسية: نشطة (Demo 86%)</li>
+              <li id="xray-battery-status" data-i18n="xray_battery_status">البطارية الاحتياطية: جاهزة (Demo 78%)</li>
+              <li id="xray-internet-status" data-i18n="xray_internet_status">الإنترنت المزدوج: متصل ومستقر (Demo)</li>
+            </ul>
+          </div>
+
+          <hr class="panel-divider" />
+
+          <div class="seat-details-box">
+            <h4 data-i18n="seat_details_title">تفاصيل المقعد المحدد (Demo)</h4>
+            <p id="seat-detail-id" data-i18n="seat_detail_id">المقعد: A-01</p>
+            <p id="seat-detail-zone" data-i18n="seat_detail_zone">المنطقة: منطقة الهدوء</p>
+            <p id="seat-detail-status" data-i18n="seat_detail_status">الحالة: متاح (أخضر)</p>
+            <p id="seat-detail-power" data-i18n="seat_detail_power">الطاقة: طاقة شمسية مستقرة</p>
+            <p id="seat-preview-notice" class="seat-preview-notice" data-i18n="seat_preview_notice">
+              مرّر المؤشر أو انقر على أي مقعد أو اختره من القائمة أدناه.
+            </p>
+          </div>
+
+          <div class="seat-accessible-box">
+            <h4 data-i18n="seat_list_title">قائمة المقاعد (للموبايل وسهولة الوصول)</h4>
+            <ul id="seat-accessible-list" class="seat-accessible-list"></ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- قسم معاينة بطاقة الحجز ثلاثية الأبعاد (Pass Card) -->
+  <section id="pass-card-preview" class="section-block pass-card-section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-tag" data-i18n="pass_tag">معاينة الحجز • Pass Card (Demo)</span>
+          <h2 data-i18n="pass_title">بطاقة المقعد التفاعلية قبل تأكيد الحجز</h2>
+        </div>
+        <p class="section-note" data-i18n="pass_note">حرّك المؤشر فوق البطاقة، اقلبها لقراءة القوانين، أو أكّد الحجز لإضافتها إلى بطاقاتي</p>
+      </div>
+
+      <div class="pass-card-layout">
+        <div class="pass-card-stage">
+          <div class="pass-card" tabindex="0" aria-label="بطاقة حجز مقعد ثلاثية الأبعاد">
+            <div class="pass-card-glare" aria-hidden="true"></div>
+
+            <!-- الوجه الأمامي -->
+            <div class="pass-card-face pass-card-front">
+              <div class="pass-top">
+                <span class="pass-brand">WorkSpot Gaza • Pass</span>
+                <span class="pass-demo-tag">Demo</span>
+              </div>
+              <div class="pass-main">
+                <div>
+                  <span class="pass-label" data-i18n="pass_seat_label">رقم المقعد</span>
+                  <strong id="pass-seat-code" class="pass-seat-value">A-01</strong>
+                </div>
+                <div id="pass-qr-box" class="pass-qr-box" aria-label="رمز QR تجريبي">QR-DEMO • A-01</div>
+              </div>
+              <div class="pass-meta">
+                <p><strong data-i18n="pass_zone_label">المنطقة:</strong> <span id="pass-zone" data-i18n="pass_zone_val">منطقة الهدوء</span></p>
+                <p><strong data-i18n="pass_time_label">الوقت:</strong> <span id="pass-time" data-i18n="pass_time_val">اليوم • 10:00 ص – 02:00 م (Demo)</span></p>
+                <p><strong data-i18n="pass_power_label">الطاقة:</strong> <span id="pass-power" data-i18n="pass_power_val">طاقة شمسية مستقرة</span></p>
+              </div>
+            </div>
+
+            <!-- الوجه الخلفي -->
+            <div class="pass-card-face pass-card-back">
+              <h4 data-i18n="pass_rules_title">قوانين استخدام المساحة • House Rules</h4>
+              <ul class="pass-rules-list">
+                <li data-i18n="pass_rule_1">الحفاظ على هدوء المنطقة الدراسية واستخدام سماعات للمكالمات.</li>
+                <li data-i18n="pass_rule_2">إخلاء المقعد أو تمديد الحجز قبل انتهاء الفترة المحددة.</li>
+                <li data-i18n="pass_rule_3">Respect quiet zones, keep shared desks clean, and unplug heavy heaters.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="pass-card-actions">
+            <button type="button" class="btn btn-outline" id="pass-flip-btn" data-i18n="pass_flip_btn">قلب البطاقة (Flip)</button>
+            <button type="button" class="btn btn-primary" id="pass-confirm-btn" data-i18n="pass_confirm_btn">تأكيد الحجز (Demo)</button>
+          </div>
+        </div>
+
+        <aside class="pass-stack-panel" aria-live="polite">
+          <h3 data-i18n="pass_stack_title">بطاقاتي المؤكدة (Demo)</h3>
+          <p class="section-note" data-i18n="pass_stack_note">عند تأكيد البطاقة ستظهر هنا كمعاينة محلية تجريبية.</p>
+          <ul id="my-passes-stack" class="pass-stack-list">
+            <li class="pass-stack-empty" data-i18n="pass_stack_empty">لا توجد بطاقات مؤكدة بعد في هذه الجلسة.</li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- قسم المساحات والمقاعد المتوفرة -->
+  <section id="available-spaces" class="section-block">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-tag" data-i18n="spaces_sec_tag">توافر المقاعد والخدمات</span>
+          <h2 data-i18n="spaces_sec_title">المساحات ونقاط الخدمة المتاحة</h2>
+        </div>
+        <p class="section-note">عرض 6 مساحات ونقاط خدمة نشطة في قطاع غزة</p>
+      </div>
+
+      <div class="spaces-grid">
+        <!-- بطاقة 1 -->
+        <article class="listing-card" data-type="coworking" data-status="open">
+          <div>
+            <div class="listing-top">
+              <span class="area-pill" data-i18n="sp1_area">غرب غزة - الرمال</span>
+              <span class="status-pill status-open" data-i18n="badge_available">متاح الآن</span>
+            </div>
+            <h3 data-i18n="sp1_title">مساحة أفق للعمل المشترك</h3>
+            <p class="listing-desc" data-i18n="sp1_desc">
+              مقاعد فردية هادئة ومكاتب مشتركة مع إنترنت فايبر مستقر وطاقة شمسية متواصلة طوال ساعات العمل.
+            </p>
+          </div>
+
+          <div class="seats-box">
+            <div class="seats-row">
+              <span data-i18n="metric_seats">المقاعد المتاحة</span>
+              <span data-i18n="sp1_seats">18 من أصل 25 مقعد</span>
+            </div>
+            <div class="seats-bar">
+              <div class="seats-fill" style="width: 72%;"></div>
+            </div>
+          </div>
+
+          <ul class="service-tags">
+            <li data-i18n="tag_solar_100">طاقة شمسية 100%</li>
+            <li data-i18n="tag_fast_net">إنترنت سريع</li>
+            <li data-i18n="tag_meeting_room">غرفة اجتماعات</li>
+          </ul>
+
+          <div class="listing-footer">
+            <span class="price-tag" data-i18n="sp1_price">تبدأ من 10 ₪ / يوم</span>
+            <a href="register.html" class="btn btn-outline" data-i18n="book_seat">حجز مقعد</a>
+          </div>
+        </article>
+
+        <!-- بطاقة 2 -->
+        <article class="listing-card" data-type="internet-power" data-status="open">
+          <div>
+            <div class="listing-top">
+              <span class="area-pill" data-i18n="sp2_area">النصيرات - الوسطى</span>
+              <span class="status-pill status-open" data-i18n="badge_available">متاح الآن</span>
+            </div>
+            <h3 data-i18n="sp2_title">نقطة إنجاز للإنترنت والطاقة</h3>
+            <p class="listing-desc" data-i18n="sp2_desc">
+              نقطة عمل مجهزة لطلاب الجامعات والمستقلين تشمل نقاط شحن مخصصة واتصال احتياطي مزدوج.
+            </p>
+          </div>
+
+          <div class="seats-box">
+            <div class="seats-row">
+              <span data-i18n="metric_seats">المقاعد المتاحة</span>
+              <span data-i18n="sp2_seats">14 من أصل 20 مقعد</span>
+            </div>
+            <div class="seats-bar">
+              <div class="seats-fill" style="width: 70%;"></div>
+            </div>
+          </div>
+
+          <ul class="service-tags">
+            <li data-i18n="tag_charging">نقاط شحن فردية</li>
+            <li data-i18n="tag_dual_net">إنترنت مزدوج</li>
+            <li data-i18n="tag_hourly">باقات ساعية</li>
+          </ul>
+
+          <div class="listing-footer">
+            <span class="price-tag" data-i18n="sp2_price">3 ₪ / ساعة</span>
+            <a href="register.html" class="btn btn-outline" data-i18n="book_seat">حجز مقعد</a>
+          </div>
+        </article>
+
+        <!-- بطاقة 3 -->
+        <article class="listing-card" data-type="meeting-rooms" data-status="limited">
+          <div>
+            <div class="listing-top">
+              <span class="area-pill" data-i18n="sp3_area">غرب غزة - تل الهوا</span>
+              <span class="status-pill status-limited" data-i18n="badge_limited">مقاعد محدودة</span>
+            </div>
+            <h3 data-i18n="sp3_title">مجمع مسار للفرق والمشاريع</h3>
+            <p class="listing-desc" data-i18n="sp3_desc">
+              غرف اجتماعات مغلقة ومكاتب فرق ناشئة مجهزة بشاشات عرض وبيئة مناسبة للقاءات والتدريبات.
+            </p>
+          </div>
+
+          <div class="seats-box">
+            <div class="seats-row">
+              <span data-i18n="metric_seats">المقاعد المتاحة</span>
+              <span data-i18n="sp3_seats">4 من أصل 22 مقعد</span>
+            </div>
+            <div class="seats-bar">
+              <div class="seats-fill warn" style="width: 22%;"></div>
+            </div>
+          </div>
+
+          <ul class="service-tags">
+            <li data-i18n="tag_private_rooms">غرف فرق مغلقة</li>
+            <li data-i18n="tag_display">شاشة عرض</li>
+            <li data-i18n="tag_coffee">قهوة وضيافة</li>
+          </ul>
+
+          <div class="listing-footer">
+            <span class="price-tag" data-i18n="sp3_price">15 ₪ / يوم</span>
+            <a href="register.html" class="btn btn-outline" data-i18n="book_seat">حجز مقعد</a>
+          </div>
+        </article>
+
+        <!-- بطاقة 4 -->
+        <article class="listing-card" data-type="coworking" data-status="open">
+          <div>
+            <div class="listing-top">
+              <span class="area-pill" data-i18n="sp4_area">دير البلح</span>
+              <span class="status-pill status-open" data-i18n="badge_available">متاح الآن</span>
+            </div>
+            <h3 data-i18n="sp4_title">مركز تكوين للإبداع والعمل الحر</h3>
+            <p class="listing-desc" data-i18n="sp4_desc">
+              مساحة واسعة تستضيف جلسات العمل اليومي والمبادرات الشبابية مع قاعة ورش تتسع لـ 30 مشاركاً.
+            </p>
+          </div>
+
+          <div class="seats-box">
+            <div class="seats-row">
+              <span data-i18n="metric_seats">المقاعد المتاحة</span>
+              <span data-i18n="sp4_seats">21 من أصل 30 مقعد</span>
+            </div>
+            <div class="seats-bar">
+              <div class="seats-fill" style="width: 70%;"></div>
+            </div>
+          </div>
+
+          <ul class="service-tags">
+            <li data-i18n="tag_workshop_hall">قاعة ورش ومبادرات</li>
+            <li data-i18n="badge_power">طاقة مستمرة</li>
+            <li data-i18n="tag_monthly">باقات شهرية</li>
+          </ul>
+
+          <div class="listing-footer">
+            <span class="price-tag" data-i18n="sp4_price">12 ₪ / يوم</span>
+            <a href="register.html" class="btn btn-outline" data-i18n="book_seat">حجز مقعد</a>
+          </div>
+        </article>
+
+        <!-- بطاقة 5 -->
+        <article class="listing-card" data-type="coworking" data-status="limited">
+          <div>
+            <div class="listing-top">
+              <span class="area-pill" data-i18n="sp5_area">خانيونس</span>
+              <span class="status-pill status-limited" data-i18n="badge_limited">مقاعد محدودة</span>
+            </div>
+            <h3 data-i18n="sp5_title">واحة المبرمجين — Coworking</h3>
+            <p class="listing-desc" data-i18n="sp5_desc">
+              بيئة عمل مخصصة للمطورين والمصممين مع سرعات رفع عالية وجلسات تبادل خبرات أسبوعية.
+            </p>
+          </div>
+
+          <div class="seats-box">
+            <div class="seats-row">
+              <span data-i18n="metric_seats">المقاعد المتاحة</span>
+              <span data-i18n="sp5_seats">5 من أصل 18 مقعد</span>
+            </div>
+            <div class="seats-bar">
+              <div class="seats-fill warn" style="width: 28%;"></div>
+            </div>
+          </div>
+
+          <ul class="service-tags">
+            <li data-i18n="tag_high_upload">سرعة رفع عالية</li>
+            <li data-i18n="tag_quiet_zone">منطقة هدوء</li>
+            <li data-i18n="tag_tech_comm">مجتمع تقني</li>
+          </ul>
+
+          <div class="listing-footer">
+            <span class="price-tag" data-i18n="sp5_price">10 ₪ / يوم</span>
+            <a href="register.html" class="btn btn-outline" data-i18n="book_seat">حجز مقعد</a>
+          </div>
+        </article>
+
+        <!-- بطاقة 6 -->
+        <article class="listing-card" data-type="internet-power" data-status="open">
+          <div>
+            <div class="listing-top">
+              <span class="area-pill" data-i18n="sp6_area">شمال غزة</span>
+              <span class="status-pill status-open" data-i18n="badge_available">متاح الآن</span>
+            </div>
+            <h3 data-i18n="sp6_title">نقطة تواصل الخدمية</h3>
+            <p class="listing-desc" data-i18n="sp6_desc">
+              مقاعد دراسية وعملية مرنة بنظام الساعات واليوم الكامل مع دعم فني وتوفير طاقة مستمرة.
+            </p>
+          </div>
+
+          <div class="seats-box">
+            <div class="seats-row">
+              <span data-i18n="metric_seats">المقاعد المتاحة</span>
+              <span data-i18n="sp6_seats">12 من أصل 16 مقعد</span>
+            </div>
+            <div class="seats-bar">
+              <div class="seats-fill" style="width: 75%;"></div>
+            </div>
+          </div>
+
+          <ul class="service-tags">
+            <li data-i18n="tag_hourly_daily">حجز ساعي ويومي</li>
+            <li data-i18n="tag_solar">طاقة شمسية</li>
+            <li data-i18n="tag_lighting">إضاءة مريحة</li>
+          </ul>
+
+          <div class="listing-footer">
+            <span class="price-tag" data-i18n="sp6_price">8 ₪ / يوم</span>
+            <a href="register.html" class="btn btn-outline" data-i18n="book_seat">حجز مقعد</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- قسم المبادرات والفعاليات القادمة -->
+  <section id="upcoming-initiatives" class="section-block initiatives-section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-tag" data-i18n="init_sec_tag">الأنشطة والمجتمع</span>
+          <h2 data-i18n="init_sec_title">المبادرات والورش القادمة داخل المساحات</h2>
+        </div>
+        <p class="section-note" data-i18n="init_sec_note">تُعلن وتُدار مباشرة من قِبل المساحات الشريكة</p>
+      </div>
+
+      <div class="initiatives-grid">
+        <!-- مبادرة 1 -->
+        <article class="initiative-card">
+          <div class="initiative-meta">
+            <span class="initiative-type" data-i18n="init_type_tech">ورشة عمل تقنية</span>
+            <span class="initiative-date" data-i18n="init1_date">السبت القادم • 11:00 صباحاً</span>
+          </div>
+          <h3 data-i18n="init1_title">أساسيات العمل الحر وبناء ملف الأعمال الرقمي</h3>
+          <p data-i18n="init1_desc">
+            جلسة عملية موجهة للخريجين والمستقلين الجدد حول تجهيز الملف الشخصي، تسعير الخدمات، وإدارة المشاريع عن بُعد.
+          </p>
+          <div class="initiative-footer">
+            <span data-i18n="init1_loc">المكان: مساحة أفق للعمل المشترك — الرمال</span>
+            <a href="register.html" class="btn btn-primary" data-i18n="register_attend">تسجيل حضور</a>
+          </div>
+        </article>
+
+        <!-- مبادرة 2 -->
+        <article class="initiative-card">
+          <div class="initiative-meta">
+            <span class="initiative-type" data-i18n="init_type_comm">مبادرة مجتمعية</span>
+            <span class="initiative-date" data-i18n="init2_date">الإثنين القادم • 01:00 ظهراً</span>
+          </div>
+          <h3 data-i18n="init2_title">يوم المقاعد المفتوحة لطلبة مشاريع التخرج</h3>
+          <p data-i18n="init2_desc">
+            توفير مقاعد مجانية وإنترنت مستقر لمدة 5 ساعات لدعم فرق مشاريع التخرج الهندسية والتقنية في غزة.
+          </p>
+          <div class="initiative-footer">
+            <span data-i18n="init2_loc">المكان: مركز تكوين — دير البلح</span>
+            <a href="register.html" class="btn btn-primary" data-i18n="book_free_seat">حجز مقعد مجاني</a>
+          </div>
+        </article>
+
+        <!-- مبادرة 3 -->
+        <article class="initiative-card">
+          <div class="initiative-meta">
+            <span class="initiative-type" data-i18n="init_type_youth">لقاء شبابي</span>
+            <span class="initiative-date" data-i18n="init3_date">الأربعاء القادم • 02:30 عصراً</span>
+          </div>
+          <h3 data-i18n="init3_title">جلسة نقاشية: أدوات الذكاء الاصطناعي في تسريع الإنجاز</h3>
+          <p data-i18n="init3_desc">
+            استعراض تطبيقات عملية لاستخدام أدوات الذكاء الاصطناعي في تحليل البيانات، البرمجة، وتنظيم المهام اليومية.
+          </p>
+          <div class="initiative-footer">
+            <span data-i18n="init3_loc">المكان: مجمع مسار — تل الهوا</span>
+            <a href="register.html" class="btn btn-primary" data-i18n="register_attend">تسجيل حضور</a>
+          </div>
+        </article>
+
+        <!-- مبادرة 4 -->
+        <article class="initiative-card">
+          <div class="initiative-meta">
+            <span class="initiative-type" data-i18n="init_type_train">تدريب عملي</span>
+            <span class="initiative-date" data-i18n="init4_date">الخميس القادم • 10:30 صباحاً</span>
+          </div>
+          <h3 data-i18n="init4_title">مدخل إلى تحليل البيانات وبناء لوحات المؤشرات</h3>
+          <p data-i18n="init4_desc">
+            ورشة تطبيقية حول تنظيم البيانات الميدانية وتحويلها إلى تقارير بصرية واضحة تدعم اتخاذ القرار.
+          </p>
+          <div class="initiative-footer">
+            <span data-i18n="init4_loc">المكان: واحة المبرمجين — خانيونس</span>
+            <a href="register.html" class="btn btn-primary" data-i18n="register_attend">تسجيل حضور</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- تذييل مبسط -->
+  <footer class="site-footer">
+    <div class="container">
+      <p data-i18n="spaces_footer_text">WorkSpot Gaza — مساحتك. وقتك. إنجازك. | منصة إدارة المساحات والخدمات والمبادرات في غزة</p>
+    </div>
+  </footer>
+  <script src="JS/main.js" defer></script>
+<script type="module" src="JS/floor-plan-3d.js"></script>
+</body>
+</html>

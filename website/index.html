@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WorkSpot Gaza | مساحتك. وقتك. إنجازك.</title>
+  <link rel="stylesheet" href="CSS/style.css" />
+  <link rel="stylesheet" href="CSS/animations.css" />
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/index.js"
+      }
+    }
+  </script>
+</head>
+<body>
+
+  <!-- شريط التنقل -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="logo">
+        <span class="logo-mark">W</span>
+        <span>
+          <span class="logo-title">WorkSpot Gaza</span>
+          <span class="logo-tagline" data-i18n="tagline">مساحتك. وقتك. إنجازك.</span>
+        </span>
+      </a>
+
+      <nav aria-label="التنقل الرئيسي">
+        <ul class="nav-list">
+          <li><a href="#home" data-i18n="nav_home">الرئيسية</a></li>
+          <li><a href="#about" data-i18n="nav_about">عن المنصة</a></li>
+          <li><a href="spaces.html" data-i18n="nav_spaces">المساحات والمبادرات</a></li>
+          <li><a href="#features" data-i18n="nav_features">المميزات</a></li>
+          <li><a href="#how-it-works" data-i18n="nav_how">كيف تعمل</a></li>
+          <li><a href="#contact" data-i18n="nav_contact">تواصل معنا</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-outline" data-i18n="login">تسجيل الدخول</a>
+        <a href="register.html" class="btn btn-primary" data-i18n="get_started">ابدأ الآن</a>
+        <button type="button" id="lang-toggle" class="btn btn-outline" aria-label="Switch language">
+          EN
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="home">
+    <!-- الواجهة الافتتاحية -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-badge">
+            <span class="status-dot"></span>
+            <span data-i18n="hero_badge">منصة إدارة مساحات العمل المشتركة ونقاط الإنترنت والطاقة في غزة</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span data-i18n="hero_title_1">مساحتك. وقتك.</span> <span class="highlight" data-i18n="hero_highlight">إنجازك.</span>
+          </h1>
+          <p class="hero-en-slogan">WorkSpot Gaza — Find your space. Make it count.</p>
+
+          <p class="hero-desc" data-i18n="hero_desc">
+            نظام متكامل صُمم خصيصاً لأصحاب مساحات العمل المشتركة ومزودي خدمات الإنترنت والطاقة في غزة، لتنظيم المقاعد والحجوزات والاشتراكات ومتابعة الحضور والمدفوعات من مكان واحد.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="spaces.html" class="btn btn-primary" data-i18n="explore_spaces">استكشف المساحات</a>
+            <a href="register.html" class="btn btn-outline" data-i18n="for_owners">لأصحاب المساحات</a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-item">
+              <span class="stat-dot mint"></span>
+              <div>
+                <strong data-i18n="stat_1_title">+35 مساحة</strong>
+                <span data-i18n="stat_1_sub">نقطة عمل وطاقة نشطة</span>
+              </div>
+            </div>
+            <div class="stat-item">
+              <span class="stat-dot coral"></span>
+              <div>
+                <strong data-i18n="stat_2_title">إدارة فورية</strong>
+                <span data-i18n="stat_2_sub">للمقاعد والاشتراكات</span>
+              </div>
+            </div>
+            <div class="stat-item">
+              <span class="stat-dot petrol"></span>
+              <div>
+                <strong>24/7</strong>
+                <span data-i18n="stat_3_sub">متابعة الحجوزات والمدفوعات</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="preview-card">
+          <div class="preview-header">
+            <div>
+              <span class="preview-label" data-i18n="preview_label">حالة المساحة الآن</span>
+              <h3 data-i18n="preview_space_name">مركز إبداع غزة — فرع الرمال</h3>
+            </div>
+            <span class="live-pill" data-i18n="live_pill">متاح للعمل</span>
+          </div>
+
+          <div class="preview-metrics">
+            <div class="metric-box navy-box">
+              <span data-i18n="metric_seats">المقاعد المتاحة</span>
+              <strong>14 / 40</strong>
+            </div>
+            <div class="metric-box petrol-box">
+              <span data-i18n="metric_attendance">الحضور اليوم</span>
+              <strong data-i18n="metric_attendance_val">26 مشترك</strong>
+            </div>
+          </div>
+
+          <div class="preview-list">
+            <div class="preview-row">
+              <div>
+                <strong data-i18n="row_1_name">سارة الكحلوت</strong>
+                <span data-i18n="row_1_sub">مقعد فردي • باقة أسبوعية</span>
+              </div>
+              <span class="tag-mint" data-i18n="status_present">حاضر الآن</span>
+            </div>
+            <div class="preview-row">
+              <div>
+                <strong data-i18n="row_2_name">أحمد أبو شعبان</strong>
+                <span data-i18n="row_2_sub">غرفة اجتماعات • 3 ساعات</span>
+              </div>
+              <span class="tag-coral" data-i18n="status_scheduled">يبدأ 2:00 م</span>
+            </div>
+            <div class="preview-row">
+              <div>
+                <strong data-i18n="row_3_name">فريق تطوير الويب</strong>
+                <span data-i18n="row_3_sub">مكتب مخصص • اشتراك شهري</span>
+              </div>
+              <span class="tag-mint" data-i18n="status_present">حاضر الآن</span>
+            </div>
+          </div>
+
+          <div class="preview-footer">
+            <span data-i18n="solar_status">⚡ طاقة شمسية: مستقرة 100%</span>
+            <span data-i18n="net_status">🌐 إنترنت فايبر: نشط</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- عن المنصة -->
+    <section class="about-section" id="about">
+      <div class="container about-grid">
+        <div class="about-accent-box">
+          <span class="about-tag" data-i18n="about_tag">لماذا WorkSpot Gaza؟</span>
+          <h3 data-i18n="about_box_title">نُنهي فوضى الدفاتر الورقية والجداول المتفرقة</h3>
+          <p data-i18n="about_box_desc">
+            إدارة مساحة عمل في غزة تتطلب متابعة دقيقة لتوفر المقاعد، ساعات التشغيل، اشتراكات الإنترنت، والدفعات اليومية. جمعنا كل ذلك في واجهة واحدة مريحة وواضحة.
+          </p>
+        </div>
+
+        <div class="about-text">
+          <span class="section-subtitle" data-i18n="about_sub">عن المنصة</span>
+          <h2 class="section-title" data-i18n="about_title">شريكك التقني لتنظيم مساحة عملك باحترافية</h2>
+          <p data-i18n="about_desc">
+            توفر منصة WorkSpot Gaza بيئة رقمية تساعد أصحاب مساحات العمل المشتركة ومزودي الطاقة والإنترنت على رفع كفاءة التشغيل اليومي وتقديم تجربة منظمة للمستفيدين.
+          </p>
+          <ul class="about-checklist">
+            <li data-i18n="about_li_1">معرفة عدد المقاعد الشاغرة والمحجوزة في أي لحظة دون تضارب.</li>
+            <li data-i18n="about_li_2">تنظيم باقات الاشتراك (بالساعة، اليومي، الأسبوعي، والشهري).</li>
+            <li data-i18n="about_li_3">سجل مالي واضح للمدفوعات والمستحقات وتقارير الأداء اليومية.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- معاينة تفاعلية 3D لمجسّم المساحة (Three.js) -->
+    <section class="section-block home-3d-section" id="pass-3d-section">
+      <div class="container home-3d-grid">
+        <div>
+          <span class="section-subtitle" data-i18n="home_3d_sub">تجربة تفاعلية 3D</span>
+          <h2 class="section-title" data-i18n="home_3d_title">مجسّم مساحة العمل والطاقة والإنترنت</h2>
+          <p class="section-desc" data-i18n="home_3d_desc">
+            حرّك المؤشر فوق المجسّم لإمالته وتحريك الشمس، أو مرّر المؤشر فوق الألواح الشمسية والراوتر لمعرفة حالتهما، أو انتقل مباشرة لاستكشاف المقاعد.
+          </p>
+          <p id="pass-3d-caption" class="home-3d-caption" data-i18n="home_3d_caption">
+            الوضع الحالي: معاينة المساحة — الطاقة الشمسية والإنترنت نشطان (بيانات تجريبية).
+          </p>
+          <div class="home-3d-actions">
+            <button type="button" class="btn btn-primary" id="hub-solar-btn" data-i18n="hub_solar_btn">حالة الطاقة الشمسية</button>
+            <button type="button" class="btn btn-outline" id="hub-router-btn" data-i18n="hub_router_btn">حالة الإنترنت</button>
+            <a href="spaces.html#space-3d-preview" class="btn btn-outline" id="hub-explore-btn" data-i18n="hub_explore_btn">استكشف المقاعد 3D</a>
+            <button type="button" class="btn btn-outline" id="home-motion-toggle" data-i18n="motion_stop_3d">إيقاف الحركة 3D</button>
+          </div>
+        </div>
+
+        <div class="home-3d-stage">
+          <canvas id="home-3d-canvas" aria-label="مجسّم مساحة WorkSpot Gaza ثلاثي الأبعاد تفاعلي"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- استكشاف المساحات -->
+    <section class="spaces-section" id="spaces">
+      <div class="container">
+        <div class="section-header-center">
+          <span class="section-subtitle" data-i18n="spaces_sub">أنواع المساحات والخدمات</span>
+          <h2 class="section-title" data-i18n="spaces_title">استكشف المساحات التي تدعمها المنصة</h2>
+          <p class="section-desc" data-i18n="spaces_desc">
+            سواء كنت تدير مساحة عمل مشتركة أو مزود إنترنت وطاقة، يمكنك تنظيم كل نوع من المساحات والباقات بوضوح تام.
+          </p>
+        </div>
+
+        <div class="spaces-grid">
+          <article class="space-card">
+            <div class="space-media">
+              <span class="space-badge" data-i18n="badge_available">متاح الآن</span>
+              <img src="https://images.unsplash.com/photo-1527192491265-7e15c55b1ed2?auto=format&fit=crop&w=800&q=80" alt="مقاعد ومكاتب مشتركة" />
+            </div>
+            <div class="space-body">
+              <h3 data-i18n="card_1_title">مقاعد ومكاتب مشتركة</h3>
+              <p data-i18n="card_1_desc">مناسبة للمستقلين والطلاب والعمل الحر بنظام الحجز بالساعة أو اليوم أو الشهر.</p>
+            </div>
+          </article>
+
+          <article class="space-card">
+            <div class="space-media">
+              <span class="space-badge badge-mint" data-i18n="badge_power">طاقة مستمرة</span>
+              <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80" alt="غرف اجتماعات وفرق" />
+            </div>
+            <div class="space-body">
+              <h3 data-i18n="card_2_title">غرف اجتماعات وفرق</h3>
+              <p data-i18n="card_2_desc">جدولة الجلسات والاجتماعات والمشاريع الجماعية دون تعارض في المواعيد.</p>
+            </div>
+          </article>
+
+          <article class="space-card">
+            <div class="space-media">
+              <span class="space-badge" data-i18n="badge_flex">اشتراك مرن</span>
+              <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=80" alt="نقاط إنترنت وطاقة" />
+            </div>
+            <div class="space-body">
+              <h3 data-i18n="card_3_title">نقاط إنترنت وطاقة</h3>
+              <p data-i18n="card_3_desc">تتبع اشتراكات الإنترنت والكهرباء الشمسية وتجديد الباقات وحالة التفعيل بسهولة.</p>
+            </div>
+          </article>
+
+          <article class="space-card">
+            <div class="space-media">
+              <span class="space-badge badge-mint" data-i18n="badge_private">مكاتب خاصة</span>
+              <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=800&q=80" alt="مكاتب مخصصة ومشاريع" />
+            </div>
+            <div class="space-body">
+              <h3 data-i18n="card_4_title">مكاتب مخصصة ومشاريع</h3>
+              <p data-i18n="card_4_desc">مساحات هادئة للفرق المستقرة مع إدارة الفواتير الشهرية وسجل الحضور اليومي.</p>
+            </div>
+          </article>
+        </div>
+
+        <div style="text-align: center; margin-top: 32px;">
+          <a href="spaces.html" class="btn btn-primary" data-i18n="view_all_spaces">عرض جميع المساحات والمبادرات</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- المميزات الست -->
+    <section class="features-section" id="features">
+      <div class="container features-layout">
+        <div>
+          <span class="features-kicker" data-i18n="features_kicker">مميزات المنصة</span>
+          <h2 class="features-heading" data-i18n="features_heading">لماذا تختار WorkSpot Gaza؟</h2>
+          <p class="features-intro" data-i18n="features_intro">
+            أدوات عملية مصممة لتسهيل التشغيل اليومي وتقليل الجهد اليدوي مع الحفاظ على وضوح البيانات وسرعة الوصول إليها.
+          </p>
+          <div class="features-cta-row">
+            <a href="#how-it-works" class="btn btn-primary" data-i18n="see_how">شاهد كيف تعمل</a>
+            <a href="#contact" class="btn btn-light-outline" data-i18n="talk_to_us">تحدث معنا</a>
+          </div>
+
+          <div class="features-grid">
+            <div class="feature-item">
+              <div class="feature-icon-circle">🪑</div>
+              <div>
+                <h3 data-i18n="feat_1_title">إدارة المساحات والمقاعد</h3>
+                <p data-i18n="feat_1_desc">توزيع المقاعد والغرف والخدمات وتحديث حالتها بين متاح ومحجوز ومشغول بوضوح.</p>
+              </div>
+            </div>
+
+            <div class="feature-item">
+              <div class="feature-icon-circle">📅</div>
+              <div>
+                <h3 data-i18n="feat_2_title">حجوزات ذكية ومنظمة</h3>
+                <p data-i18n="feat_2_desc">ترتيب مواعيد الحجز والفترات الزمنية ومنع تداخل المواعيد بواجهة بسيطة وسريعة.</p>
+              </div>
+            </div>
+
+            <div class="feature-item">
+              <div class="feature-icon-circle">👥</div>
+              <div>
+                <h3 data-i18n="feat_3_title">إدارة العملاء والاشتراكات</h3>
+                <p data-i18n="feat_3_desc">حفظ بيانات المشتركين ومتابعة الباقات النشطة أو المنتهية وتاريخ التجديد.</p>
+              </div>
+            </div>
+
+            <div class="feature-item">
+              <div class="feature-icon-circle">🕒</div>
+              <div>
+                <h3 data-i18n="feat_4_title">متابعة الحضور والانصراف</h3>
+                <p data-i18n="feat_4_desc">تسجيل دخول وخروج المستفيدين ومعرفة المتواجدين فعلياً داخل المساحة في أي وقت.</p>
+              </div>
+            </div>
+
+            <div class="feature-item">
+              <div class="feature-icon-circle">💳</div>
+              <div>
+                <h3 data-i18n="feat_5_title">سجل المدفوعات والفواتير</h3>
+                <p data-i18n="feat_5_desc">توثيق الدفعات المستلمة والمتأخرات وسندات الاشتراك بدقة بعيداً عن العشوائية.</p>
+              </div>
+            </div>
+
+            <div class="feature-item">
+              <div class="feature-icon-circle">📊</div>
+              <div>
+                <h3 data-i18n="feat_6_title">تقارير وإحصائيات الأعمال</h3>
+                <p data-i18n="feat_6_desc">ملخصات واضحة للإشغال والإيرادات وساعات الذروة لمساعدتك في اتخاذ قرارات أفضل.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="features-aside">
+          <div class="arch-badge" data-i18n="arch_badge">إدارة عملية • واجهة عربية</div>
+          <div class="arch-image-frame">
+            <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80" alt="بيئة عمل منظمة ومريحة" />
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- كيف تعمل المنصة -->
+    <section class="steps-section" id="how-it-works">
+      <div class="container">
+        <div class="section-header-center">
+          <span class="section-subtitle" data-i18n="steps_sub">خطوات بسيطة</span>
+          <h2 class="section-title" data-i18n="steps_title">كيف تعمل WorkSpot Gaza؟</h2>
+          <p class="section-desc" data-i18n="steps_desc">ابدأ بتنظيم مساحة عملك أو نقطة الخدمة خلال ثلاث خطوات واضحة.</p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <div class="step-num">1</div>
+            <h3 data-i18n="step_1_title">سجّل مساحة عملك</h3>
+            <p data-i18n="step_1_desc">أنشئ ملف المساحة أو نقطة الإنترنت والطاقة وأدخل عدد المقاعد والغرف والباقات المتوفرة.</p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-num">2</div>
+            <h3 data-i18n="step_2_title">نظّم خدماتك وحجوزاتك</h3>
+            <p data-i18n="step_2_desc">حدّد أسعار الساعات والباقات اليومية والشهرية، واستقبل الحجوزات وتابع الحضور بوضوح.</p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-num">3</div>
+            <h3 data-i18n="step_3_title">أدِر عملياتك من لوحة واحدة</h3>
+            <p data-i18n="step_3_desc">راقب المقاعد المتاحة، سجل المدفوعات، واطّلع على التقارير اليومية والشهرية في مكان واحد.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- معاينة لوحة التحكم -->
+    <section class="dashboard-section" id="dashboard-preview">
+      <div class="container">
+        <div class="section-header-center">
+          <span class="section-subtitle" data-i18n="dash_sub">نموذج توضيحي</span>
+          <h2 class="section-title" data-i18n="dash_title">معاينة سريعة للوحة التحكم</h2>
+          <p class="section-desc" data-i18n="dash_desc">بيانات تجريبية توضح شكل المتابعة اليومية للحجوزات والمشتركين والمدفوعات.</p>
+        </div>
+
+        <div class="dash-shell">
+          <div class="dash-kpis">
+            <div class="kpi-card">
+              <span data-i18n="kpi_1_label">إجمالي الحجوزات اليوم</span>
+              <strong>48</strong>
+              <small data-i18n="kpi_1_sub">+12% عن الأمس</small>
+            </div>
+            <div class="kpi-card">
+              <span data-i18n="kpi_2_label">المشتركون النشطون</span>
+              <strong>134</strong>
+              <small data-i18n="kpi_2_sub">باقات أسبوعية وشهرية</small>
+            </div>
+            <div class="kpi-card">
+              <span data-i18n="kpi_3_label">المقاعد المتاحة الآن</span>
+              <strong>14 / 40</strong>
+              <small data-i18n="kpi_3_sub">نسبة الإشغال 65%</small>
+            </div>
+            <div class="kpi-card">
+              <span data-i18n="kpi_4_label">إيرادات اليوم</span>
+              <strong>$420</strong>
+              <small data-i18n="kpi_4_sub">مدفوعات مؤكدة</small>
+            </div>
+          </div>
+
+          <div class="dash-table-wrap">
+            <table class="dash-table">
+              <thead>
+                <tr>
+                  <th data-i18n="th_beneficiary">المستفيد</th>
+                  <th data-i18n="th_service">الخدمة / المقعد</th>
+                  <th data-i18n="th_duration">المدة</th>
+                  <th data-i18n="th_status">الحالة</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-i18n="row_1_name">سارة الكحلوت</td>
+                  <td data-i18n="td_1_service">مقعد فردي #08</td>
+                  <td data-i18n="td_1_dur">باقة أسبوعية</td>
+                  <td><span class="tag-mint" data-i18n="status_present">حاضر الآن</span></td>
+                </tr>
+                <tr>
+                  <td data-i18n="row_2_name">أحمد أبو شعبان</td>
+                  <td data-i18n="td_2_service">غرفة اجتماعات A</td>
+                  <td data-i18n="td_2_dur">3 ساعات</td>
+                  <td><span class="tag-coral" data-i18n="status_scheduled_2">مجدول 2:00 م</span></td>
+                </tr>
+                <tr>
+                  <td data-i18n="row_3_name">فريق تطوير الويب</td>
+                  <td data-i18n="td_3_service">مكتب خاص #02</td>
+                  <td data-i18n="td_3_dur">اشتراك شهري</td>
+                  <td><span class="tag-mint" data-i18n="status_present">حاضر الآن</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- دعوة للانضمام -->
+    <section class="cta-band" id="get-started">
+      <div class="container">
+        <h2 data-i18n="cta_title">جاهز لتنظيم مساحة عملك بوضوح وثقة؟</h2>
+        <p data-i18n="cta_desc">انضم إلى أصحاب المساحات ومزودي خدمات الإنترنت والطاقة في غزة وابدأ بإدارة عملياتك من مكان واحد.</p>
+        <a href="register.html" class="btn btn-primary" data-i18n="cta_btn">ابدأ الآن مع WorkSpot Gaza</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- التذييل -->
+  <footer class="footer" id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="logo">
+            <span class="logo-mark">W</span>
+            <span>
+              <span class="logo-title">WorkSpot Gaza</span>
+              <span class="logo-tagline" data-i18n="tagline">مساحتك. وقتك. إنجازك.</span>
+            </span>
+          </div>
+          <p data-i18n="footer_desc">
+            منصة عربية لإدارة مساحات العمل المشتركة ونقاط الإنترنت والطاقة في غزة بكفاءة وسهولة.
+          </p>
+        </div>
+
+        <div>
+          <h4 data-i18n="footer_links">روابط سريعة</h4>
+          <ul>
+            <li><a href="#home" data-i18n="nav_home">الرئيسية</a></li>
+            <li><a href="spaces.html" data-i18n="nav_spaces">المساحات والمبادرات</a></li>
+            <li><a href="#features" data-i18n="nav_features">المميزات</a></li>
+            <li><a href="#how-it-works" data-i18n="nav_how">كيف تعمل</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 data-i18n="footer_contact">تواصل معنا</h4>
+          <ul>
+            <li>info@workspotgaza.com</li>
+            <li data-i18n="footer_loc">الموقع: غزة — فلسطين</li>
+            <li data-i18n="footer_hours">ساعات الدعم: يومياً 8:00 ص – 10:00 م</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span data-i18n="copyright">© 2026 WorkSpot Gaza. جميع الحقوق محفوظة.</span>
+        <span data-i18n="tagline">مساحتك. وقتك. إنجازك.</span>
+      </div>
+    </div>
+  </footer>
+
+<script src="JS/main.js" defer></script>
+<script type="module" src="JS/floor-plan-3d.js"></script>
+</body>
+</html>

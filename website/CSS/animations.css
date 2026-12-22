@@ -1,0 +1,82 @@
+/* حركات هادئة ومستقرة ومريحة للعين بـ CSS3 فقط */
+
+@keyframes fadeUpSoft {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ظهور هادئ لمرة واحدة دون حركة مستمرة مزعجة */
+.hero-badge,
+.hero-title,
+.hero-en-slogan,
+.hero-desc,
+.hero-buttons,
+.hero-stats,
+.preview-card {
+  animation: fadeUpSoft 0.5s ease-out both;
+}
+
+.hero-title {
+  animation-delay: 0.06s;
+}
+
+.hero-desc {
+  animation-delay: 0.12s;
+}
+
+.hero-buttons {
+  animation-delay: 0.18s;
+}
+
+.preview-card {
+  animation-delay: 0.12s;
+}
+
+/* حركة ناعمة لبطاقات المساحات والصور عند التأشير فقط */
+.space-card .space-media img {
+  transition: transform 0.35s ease;
+}
+
+.space-card:hover .space-media img {
+  transform: scale(1.03);
+}
+
+/* حركة أيقونات المميزات الست عند التأشير فقط */
+.feature-item .feature-icon-circle {
+  transition: transform 0.22s ease, background-color 0.22s ease;
+}
+
+.feature-item:hover .feature-icon-circle {
+  transform: translateY(-2px);
+  background-color: var(--coral-dark);
+}
+
+/* لمسة هادئة لبطاقات الخطوات ولوحة التحكم عند التأشير فقط */
+.step-card,
+.kpi-card {
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.step-card:hover,
+.kpi-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--petrol);
+  box-shadow: var(--shadow-card);
+}
+
+/* احترام تفضيل تقليل الحركة لدى المستخدم */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
