@@ -67,6 +67,7 @@ function loadSeats() {
 function saveSeats(list) {
   try {
     localStorage.setItem(STORAGE_SEATS_KEY, JSON.stringify(list));
+    window.dispatchEvent(new CustomEvent('workspot:seats-updated', { detail: { seats: list } }));
   } catch {}
 }
 
@@ -498,6 +499,14 @@ function mountFloorPlanAuto() {
     renderSeatList();
     renderSeatPanel(activeSeat);
     showCaption(captionKey);
+  });
+
+  window.addEventListener('workspot:select-seat', (e) => {
+    const seat = seatsData.find((s) => s.id === e.detail?.id);
+    if (!seat) return;
+    activeSeat = seat;
+    sceneApi.selectSeat(seat.id);
+    renderSeatPanel(seat);
   });
 }
 

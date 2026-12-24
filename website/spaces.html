@@ -6,6 +6,7 @@
   <title>المساحات المتاحة والمبادرات | WorkSpot Gaza</title>
   <link rel="stylesheet" href="CSS/spaces.css" />
   <link rel="stylesheet" href="CSS/animations.css" />
+  <link rel="icon" href="data:," />
   <script type="importmap">
   {
     "imports": {
@@ -13,7 +14,7 @@
       "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/index.js"
     }
   }
-</script>
+  </script>
 </head>
 <body>
 
@@ -157,6 +158,44 @@
             <ul id="seat-accessible-list" class="seat-accessible-list"></ul>
           </div>
         </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- قسم فلترة المقاعد السريعة (Vue.js) -->
+  <section id="vue-seats-widget" class="section-block seats-widget" aria-live="polite">
+    <div class="container">
+      <div class="seats-widget-head">
+        <h3>{{ t.title }}</h3>
+        <div class="seats-filters">
+          <button type="button" :class="{ active: filter === 'all' }" @click="filter = 'all'">
+            {{ t.all }} ({{ seats.length }})
+          </button>
+          <button type="button" :class="{ active: filter === 'free' }" @click="filter = 'free'">
+            {{ t.free }} ({{ freeCount }})
+          </button>
+          <button type="button" :class="{ active: filter === 'busy' }" @click="filter = 'busy'">
+            {{ t.busy }} ({{ busyCount }})
+          </button>
+        </div>
+      </div>
+
+      <div class="seats-grid">
+        <div
+          v-for="seat in filteredSeats"
+          :key="seat.id"
+          class="seat-card"
+          :class="{ 'is-selected': selectedId === seat.id, 'is-free': seat.status === 'free' }"
+        >
+          <div class="seat-card-top">
+            <strong>{{ seat.id }}</strong>
+            <span class="seat-badge">{{ seat.status === 'free' ? t.free : t.busy }}</span>
+          </div>
+          <p class="seat-zone">{{ t.zones[seat.zoneKey] || seat.zoneKey }}</p>
+          <button type="button" class="seat-focus-btn" @click="selectSeat(seat.id)">
+            {{ t.show3d }}
+          </button>
+        </div>
       </div>
     </div>
   </section>
@@ -535,7 +574,9 @@
       <p data-i18n="spaces_footer_text">WorkSpot Gaza — مساحتك. وقتك. إنجازك. | منصة إدارة المساحات والخدمات والمبادرات في غزة</p>
     </div>
   </footer>
+
   <script src="JS/main.js" defer></script>
-<script type="module" src="JS/floor-plan-3d.js"></script>
+  <script type="module" src="JS/floor-plan-3d.js"></script>
+  <script type="module" src="JS/seats-vue.js"></script>
 </body>
 </html>
